@@ -3,10 +3,10 @@
  "running": [
   "fr_2017",
   "fr_2019",
-  "lt_2025",
-  "lv_2017"
+  "lv_2017",
+  "lv_2018"
  ],
  "batch_tail": "batch-05.log: failed: at_2018, at_2019, at_2020, at_2021, at_2022 (see tracking.csv issues and logs/)\nMETADATA EXIT 1\nimagery pass: at_2018, at_2019, at_2020, at_2021, at_2022\nfailed: at_2018, at_2019, at_2020, at_2021, at_2022 (see tracking.csv issues and logs/)\nIMAGERY EXIT 1\nDONE",
- "checked_at": "2026-11-29 01:16 UTC",
- "synced_at": "2026-11-29 01:16 UTC"
+ "checked_at": "2026-11-29 01:32 UTC",
+ "synced_at": "2026-11-29 01:32 UTC"
 }
