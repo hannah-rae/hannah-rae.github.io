@@ -1,11 +1,11 @@
 {
  "state": "uploading",
  "running": [
-  "bg_2025",
-  "ch_vs_2025",
-  "ch_zh_2025"
+  "cz_2019",
+  "cz_2020",
+  "cz_2021"
  ],
  "batch_tail": "batch-05.log: failed: at_2018, at_2019, at_2020, at_2021, at_2022 (see tracking.csv issues and logs/)\nMETADATA EXIT 1\nimagery pass: at_2018, at_2019, at_2020, at_2021, at_2022\nfailed: at_2018, at_2019, at_2020, at_2021, at_2022 (see tracking.csv issues and logs/)\nIMAGERY EXIT 1\nDONE",
- "checked_at": "2026-12-01 00:55 UTC",
- "synced_at": "2026-12-01 00:55 UTC"
+ "checked_at": "2026-12-01 01:10 UTC",
+ "synced_at": "2026-12-01 01:10 UTC"
 }
