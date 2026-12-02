@@ -44,6 +44,18 @@ datasets:
     repo: "nasaharvest/cropharvest"
     zenodo: "https://zenodo.org/records/10251170"
     description: "Global satellite dataset for crop type classification."
+  - name: "Africa Crops"
+    zenodo: "https://zenodo.org/records/10694610"
+    description: "Cropland reference datasets for 8 Sub-Saharan African countries and accuracy metrics for 11 land cover maps."
+  - name: "Multi-Domain Outlier Detection"
+    zenodo: "https://zenodo.org/records/6400786"
+    description: "Outlier detection datasets spanning astrophysics, planetary science, Earth science, and more."
+  - name: "Mars Novelty Detection"
+    zenodo: "https://zenodo.org/records/3732485"
+    description: "Labeled Mastcam multispectral images from the Curiosity rover for novelty detection."
+  - name: "Planetary Change Detection"
+    zenodo: "https://zenodo.org/records/2373798"
+    description: "Bi-temporal image pairs labeled change/no-change from four instruments orbiting three planets."
 
 tutorials:
   - title: "Agriculture monitoring with Fields of The World"

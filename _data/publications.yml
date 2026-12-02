@@ -66,6 +66,18 @@
 
 
 # ============================== 2026 ==============================
+- id: lehmann2026geoevalharness
+  recent: true
+  title: "geo-eval-harness: An Evaluation Harness for Geospatial Foundation Models"
+  authors: "Lehmann, N., Robinson, C., Corley, I., Marcus, J., Becker-Reshef, I., Ferres, J. M. L., Kerner, H."
+  venue: "arXiv preprint"
+  venue_full: "ArXiv preprint"
+  type: preprint
+  year: 2026
+  paper: "https://arxiv.org/abs/2611.33990"
+  thumb_image: "/images/papers/lehmann2026geoevalharness.jpg"
+  bibtex: "/files/bibtex/lehmann2026geoevalharness.bib"
+
 - id: corley2026mind
   recent: true
   title: "MIND the Gap: A Geographic Implicit Neural Representation with Adjustable Spatial Scale"
@@ -104,7 +116,6 @@
   bibtex: "/files/bibtex/doerksen2026earthshift.bib"
 
 - id: corley2026no
-  recent: true
   title: "No One Knows the State of the Art in Geospatial Foundation Models"
   authors: "Corley, I. and Lehmann, N. and Robinson, C. and Tseng, G. and Fuller, A. and Alemohammad, H. and Shelhamer, E. and Marcus, J. and Kerner, H."
   venue: "NeurIPS 2026 Position Paper Track"
@@ -124,7 +135,7 @@
   type: conference
   year: 2026
   award: "Oral presentation"
-  paper: "https://arxiv.org/abs/2608.28802"
+  paper: "https://dl.acm.org/doi/10.1145/3767308.3836090"
   thumb_image: "/images/papers/nair2026largescale.jpg"
   bibtex: "/files/bibtex/nair2026largescale.bib"
 
@@ -226,7 +237,7 @@
   venue_full: "40th Annual Conference on Neural Information Processing Systems (NeurIPS), 2nd Workshop on Advances in Representation Learning for Earth Observation"
   type: workshop
   year: 2026
-  award: "Oral presentation"
+  award: "Oral presentation (6% acceptance rate)"
   bibtex: "/files/bibtex/corley2026torchgeobench.bib"
 
 - id: chausse2026impact
