@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields of The World: Open Data and Tools for Global Field Boundary Delineation · AGU 2026</title>
+<meta name="description" content="Slides from AGU Fall Meeting 2026, session GC24A.">
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1a1a; color: #ddd;
+               font: 15px/1.4 Arial, Helvetica, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #wrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 12px; }
+  #stage { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 70px) * 16 / 9));
+           background: #fff; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.5); cursor: pointer; }
+  #stage img, #stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #stage video { object-fit: cover; background: #fff; }
+  .hidden { visibility: hidden; }
+  #bar { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 8px 0 14px; }
+  #bar button { background: #333; color: #eee; border: 0; border-radius: 6px; padding: 6px 14px;
+                font: inherit; cursor: pointer; }
+  #bar button:hover { background: #444; }
+  #count { min-width: 9em; text-align: center; color: #aaa; }
+  #hint { color: #777; font-size: 13px; }
+  :fullscreen #wrap { padding: 0; }
+  :fullscreen #stage { width: min(100vw, 100vh * 16 / 9); box-shadow: none; }
+  :fullscreen #bar { display: none; }
+  :fullscreen body, :fullscreen { background: #000; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage" aria-live="polite">
+    <video id="video" muted playsinline preload="auto" class="hidden"></video>
+    <img id="still" alt="">
+    <img id="overlay" alt="" class="hidden">
+  </div>
+</div>
+<div id="bar">
+  <button id="prev" aria-label="Previous">&#8249; Back</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next">Next &#8250;</button>
+  <button id="fs">Full screen</button>
+  <span id="hint">Click, space or arrow keys to step through</span>
+</div>
+<script>
+const BUILDS = [{"n": "", "label": "1", "img": "slides/01.jpg"}, {"n": "2", "label": "2.1", "img": "slides/02.jpg"}, {"n": "2", "label": "2.2", "img": "slides/03.jpg"}, {"n": "2", "label": "2.3", "img": "slides/04.jpg"}, {"n": "3", "label": "3.1", "img": "slides/05.jpg"}, {"n": "3", "label": "3.2", "img": "slides/06.jpg"}, {"n": "4", "label": "4.1", "img": "slides/07.jpg"}, {"n": "4", "label": "4.2", "img": "slides/08.jpg"}, {"n": "4", "label": "4.3", "img": "slides/09.jpg"}, {"n": "4", "label": "4.4", "img": "slides/10.jpg"}, {"n": "4", "label": "4.5", "img": "slides/11.jpg"}, {"n": "5", "label": "5", "img": "slides/12.jpg"}, {"n": "6", "label": "6.1", "img": "slides/13.jpg"}, {"n": "6", "label": "6.2", "img": "slides/14.jpg"}, {"n": "7", "label": "7", "img": "slides/15.jpg"}, {"n": "8", "label": "8.1", "img": "slides/16.jpg"}, {"n": "8", "label": "8.2", "img": "slides/17.jpg"}, {"n": "8", "label": "8.3", "img": "slides/18.jpg"}, {"n": "9", "label": "9.1", "img": "slides/19.jpg"}, {"n": "9", "label": "9.2", "img": "slides/20.jpg"}, {"n": "9", "label": "9.3", "img": "slides/21.jpg"}, {"n": "10", "label": "10.1", "img": "slides/22.jpg"}, {"n": "10", "label": "10.2", "img": "slides/23.jpg"}, {"n": "11", "label": "11.1", "img": "slides/24.jpg"}, {"n": "11", "label": "11.2", "img": "slides/25.jpg"}, {"n": "11", "label": "11.3", "img": "slides/26.jpg"}, {"n": "12", "label": "12.1", "img": "slides/27.jpg"}, {"n": "12", "label": "12.2", "img": "slides/28.jpg"}, {"n": "13", "label": "13.1", "img": "slides/29.jpg"}, {"n": "13", "label": "13.2", "img": "slides/30.jpg"}, {"n": "13", "label": "13.3", "img": "slides/31.jpg"}, {"n": "14", "label": "14", "img": "slides/32.jpg"}];
+const stage = document.getElementById("stage");
+const video = document.getElementById("video");
+const still = document.getElementById("still");
+const overlay = document.getElementById("overlay");
+const count = document.getElementById("count");
+const total = Math.max(...BUILDS.map(b => parseInt(b.n, 10)).filter(Number.isFinite));
+let i = 0;
+
+// warm the cache: every image now, each video when its slide is near
+BUILDS.forEach(b => { if (b.img) new Image().src = b.img; if (b.overlay) new Image().src = b.overlay; });
+const warmed = new Set();
+function warm(k) {
+  const b = BUILDS[k];
+  if (!b || !b.video || warmed.has(b.video)) return;
+  warmed.add(b.video);
+  const v = document.createElement("video");
+  v.preload = "auto"; v.muted = true; v.src = b.video; v.load();
+}
+
+function show(k, fromEnd) {
+  i = Math.max(0, Math.min(BUILDS.length - 1, k));
+  const b = BUILDS[i];
+  if (b.video) {
+    overlay.src = b.overlay;
+    const same = video.getAttribute("src") === b.video;
+    if (!same) { video.poster = b.poster; video.src = b.video; }
+    video.classList.remove("hidden");
+    overlay.classList.remove("hidden");
+    const start = () => {
+      still.classList.add("hidden");
+      if (fromEnd) { video.pause(); video.currentTime = Math.max(0, video.duration - 0.05); }
+      else { video.currentTime = 0; video.play().catch(() => {}); }
+    };
+    if (video.readyState >= 2) start(); else video.addEventListener("loadeddata", start, { once: true });
+  } else {
+    video.pause();
+    still.src = b.img;
+    still.classList.remove("hidden");
+    overlay.classList.add("hidden");
+    video.classList.add("hidden");
+  }
+  count.textContent = b.n.startsWith("B") ? "Backup " + b.n.slice(1) : "Slide " + (b.n || "1") + " of " + total;
+  warm(i + 1); warm(i + 2);
+  history.replaceState(null, "", "#" + (i + 1));
+}
+
+const next = () => show(i + 1, false);
+const prev = () => show(i - 1, true);
+document.getElementById("next").onclick = next;
+document.getElementById("prev").onclick = prev;
+document.getElementById("fs").onclick = () => document.documentElement.requestFullscreen?.();
+stage.addEventListener("click", e => {
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left < r.width * 0.25) ? prev() : next();
+});
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "Home") show(0, false);
+  else if (e.key === "End") show(BUILDS.length - 1, true);
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+});
+function fromHash() {
+  const h = parseInt(location.hash.slice(1), 10);
+  if (Number.isFinite(h) && h - 1 !== i) show(h - 1, true);
+}
+window.addEventListener("hashchange", fromHash);
+i = -1; fromHash(); if (i < 0) show(0, true);
+</script>
+</body>
+</html>
